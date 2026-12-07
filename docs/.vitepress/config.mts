@@ -23,7 +23,7 @@ export default defineConfig({
       label: "Українська",
       lang: "uk-UA",
       title: "LuxPower SNA6000",
-      description: "Wiki по налаштуванню LuxPower SNA6000",
+      description: "Wiki по налаштуванню LuxPower SNA6000, SNA Pro та інших інверторів LuxPower",
       themeConfig: {
         nav: [{ text: "Головна", link: "/" }],
         sidebar: [
