@@ -14,24 +14,19 @@ const onChange = (e: Event) => selectModel((e.target as HTMLSelectElement).value
         <option v-for="m in MODEL_OPTIONS" :key="m" :value="m">{{ m }}</option>
       </select>
     </label>
-    <p>
-      Немає вашої моделі?
-      <a href="https://t.me/+IZ2RyXDHTCUyNThi" target="_blank" rel="noreferrer">Допоможіть її описати</a>
-    </p>
   </div>
 </template>
 
 <style scoped>
 .model-switcher {
   padding: 16px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
   font-size: 13px;
   color: var(--vp-c-text-2);
 }
 .model-switcher select {
   display: block;
   width: 100%;
-  margin: 6px 0;
+  margin-top: 6px;
   padding: 6px 10px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
@@ -42,11 +37,5 @@ const onChange = (e: Event) => selectModel((e.target as HTMLSelectElement).value
 }
 .model-switcher select:hover {
   border-color: var(--vp-c-brand-1);
-}
-.model-switcher p {
-  font-size: 12px;
-}
-.model-switcher a {
-  color: var(--vp-c-brand-1);
 }
 </style>
