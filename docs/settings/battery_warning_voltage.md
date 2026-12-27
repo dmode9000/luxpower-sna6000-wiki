@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Battery Warning Voltage (V)
 
 ## Призначення

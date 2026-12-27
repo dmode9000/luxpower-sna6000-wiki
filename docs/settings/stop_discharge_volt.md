@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Stop Discharge Volt (V)
 
 ![alt text](stop_discharge_volt_01.png)

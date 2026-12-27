@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Generator Charge Battery Current (A)
 
 ![alt text](gen_charge_battery_current_a_01.png)

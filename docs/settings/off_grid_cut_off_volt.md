@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Off-Grid Cut-Off Volt (V)
 
 ![alt text](off_grid_cut_off_volt_01.png)

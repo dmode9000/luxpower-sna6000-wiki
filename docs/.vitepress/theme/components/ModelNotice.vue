@@ -2,7 +2,7 @@
 // Плашка на сторінці налаштування: чи стосується вона вибраної моделі.
 import { computed } from "vue";
 import { useData } from "vitepress";
-import { BASE_MODELS } from "../../models";
+import { BASE_MODELS, VALUE_NOTES } from "../../models";
 import { data } from "../known-issues.data.mts";
 import { model } from "../model";
 
@@ -17,6 +17,9 @@ const text = computed(() => {
   if (setting.only.length) return m && setting.only.includes(m) ? "" : `Лише для ${setting.only.join(", ")}`;
   if (!m) return "";
   if (setting.missing_in.includes(m)) return `У ${m} цього налаштування немає`;
+  if (setting.other_values.includes(m)) {
+    return `⚠️ Значення наведено для інверторів SNA. На ${m} ${VALUE_NOTES[m] ?? "вони можуть бути іншими"}`;
+  }
   if (BASE_MODELS.includes(m)) return "";
   if (setting.checked_on.includes(m)) return `Перевірено на ${m}`;
   return `Описано за інверторами SNA. На ${m} ще не перевірено`;

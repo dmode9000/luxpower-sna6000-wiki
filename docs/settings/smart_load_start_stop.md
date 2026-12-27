@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Smart Load Start SOC(%) / Volt(V) та Smart Load End SOC(%) / Volt(V)
 
 ![alt text](smart_load_start_stop_01.png)

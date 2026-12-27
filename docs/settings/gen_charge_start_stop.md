@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Charge Start SOC(%) / Volt(V) та Charge End SOC(%) / Volt(V)
 
 ![alt text](gen_charge_start_stop_01.png)

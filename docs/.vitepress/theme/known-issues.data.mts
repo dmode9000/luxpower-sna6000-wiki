@@ -16,6 +16,8 @@ export interface Setting {
   only: string[];
   /** Спільне налаштування, але в цих моделях його немає. */
   missing_in: string[];
+  /** Спільне налаштування, але значення на сторінці для цих моделей інші або можуть відрізнятися. */
+  other_values: string[];
   /** Спільне налаштування, перевірене і на цих моделях. */
   checked_on: string[];
 }
@@ -46,13 +48,14 @@ export default createContentLoader(["known-issues/*.md", "settings/*.md"], {
       const title = extractTitle(page.src ?? "") ?? page.url;
       const setting = page.url.match(/\/settings\/([^/.]+)(\.html)?$/);
       if (setting) {
-        const { only, missing_in, checked_on } = page.frontmatter;
+        const { only, missing_in, other_values, checked_on } = page.frontmatter;
         const where = `settings: ${page.url}`;
         settings[setting[1]] = {
           title,
           url: page.url,
           only: modelList(only, where),
           missing_in: modelList(missing_in, where),
+          other_values: modelList(other_values, where),
           checked_on: modelList(checked_on, where),
         };
         continue;

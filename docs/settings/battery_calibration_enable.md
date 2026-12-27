@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Battery Calibration Enable
 
 ###### Автоматичне калібрування батареї

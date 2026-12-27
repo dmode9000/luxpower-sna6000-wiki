@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Часові проміжки режиму Forced Discharge (Time 1, Time 2, Time 3)
 
 ![alt text](forced_discharge_t1_t2_t3_01.png)

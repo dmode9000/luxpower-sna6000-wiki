@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Float Voltage(V) / Float Charge Voltage
 
 ###### (Напруга підтримувального / буферного заряду)

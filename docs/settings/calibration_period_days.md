@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Calibration Period (Days)
 
 ![alt text](calibration_period_days_01.png)

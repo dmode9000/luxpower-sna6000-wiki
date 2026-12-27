@@ -1,10 +1,18 @@
 // Єдиний список моделей інверторів для всього сайту.
 
-/** Моделі, за якими написана вікі: набір налаштувань у них однаковий. У перемикачі є завжди. */
-export const BASE_MODELS = ["SNA5000", "SNA6000", "SNA Pro 6.5K"];
+/**
+ * Моделі, для яких вікі чинна: набір налаштувань у них як у SNA6000, а винятки позначені на сторінках
+ * (missing_in, other_values). У перемикачі є завжди.
+ */
+export const BASE_MODELS = ["SNA5000", "SNA6000", "SNA Pro 6.5K", "Geta"];
 
 /**
  * Усі допустимі назви у порядку показу. Решта моделей з'являється в перемикачі сама, щойно її згадано
- * в only / missing_in / checked_on хоча б однієї сторінки docs/settings/.
+ * в only / missing_in / other_values / checked_on хоча б однієї сторінки docs/settings/.
  */
-export const ALL_MODELS = [...BASE_MODELS, "Geta", "GEN", "TRIP2"];
+export const ALL_MODELS = [...BASE_MODELS, "GEN", "TRIP2"];
+
+/** Пояснення на сторінках з other_values: як значення моделі відрізняються від SNA. */
+export const VALUE_NOTES: Record<string, string> = {
+  Geta: "напруги батареї діліть на 2 (версія 24 В) або на 4 (версія 12 В), а струми й потужності можуть відрізнятися",
+};

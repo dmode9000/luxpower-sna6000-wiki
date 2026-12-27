@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Lead-acid Capacity
 
 ###### (Ємність свинцево-кислотної батареї)

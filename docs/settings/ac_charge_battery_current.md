@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # AC Charge Battery Current
 
 ![alt text](ac_charge_battery_current_01.png)

@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Smart Load (Розумне навантаження)
 
 ![alt text](smart_load_01.png)

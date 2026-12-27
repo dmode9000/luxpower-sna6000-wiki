@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # AC Couple Start SOC(%) / Volt(V) та AC Couple End SOC(%) / Volt(V)
 
 ![alt text](ac_couple_start_stop_01.png)

@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # N-PE Bond (Об'єднання нуля та заземлення)
 
 ![alt text](n_pe_bond_01.png)

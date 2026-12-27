@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Charge Current Limit (Adc)
 
 ![alt text](charge_current_limit_adc_01.png)

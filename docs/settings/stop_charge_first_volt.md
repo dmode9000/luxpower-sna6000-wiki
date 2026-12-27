@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Stop Charge First Volt (V)
 
 ![alt text](stop_charge_first_volt_01.png)

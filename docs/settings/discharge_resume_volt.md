@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Discharge Resume Volt (V)
 
 ![alt text](discharge_resume_volt_01.png)

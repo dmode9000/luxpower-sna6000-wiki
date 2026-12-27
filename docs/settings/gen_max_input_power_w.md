@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Max. Generator Input Power (W)
 
 ###### Потужність генератора

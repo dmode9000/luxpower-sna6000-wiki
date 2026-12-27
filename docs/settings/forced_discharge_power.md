@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Forced Discharge Power(kW)
 
 ![alt text](forced_discharge_power_01.png)

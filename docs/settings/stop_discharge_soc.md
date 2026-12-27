@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Stop Discharge SOC (%)
 
 ![alt text](stop_discharge_soc_01.png)

@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Discharge Current Limit (Adc / A)
 
 ![alt text](discharge_current_limit_adc_01.png)

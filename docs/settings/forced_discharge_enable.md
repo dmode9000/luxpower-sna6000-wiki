@@ -1,3 +1,7 @@
+---
+missing_in: [Geta]
+---
+
 # Forced Discharge Enable
 
 ##### (Примусовий розряд)

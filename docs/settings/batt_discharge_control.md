@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Batt Discharge Control
 
 ##### Керування розрядом батареї

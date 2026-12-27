@@ -5,7 +5,7 @@ import { ALL_MODELS, BASE_MODELS } from "../models";
 import { data } from "./known-issues.data.mts";
 
 const described = new Set(
-  Object.values(data.settings).flatMap((s) => [...s.only, ...s.missing_in, ...s.checked_on]),
+  Object.values(data.settings).flatMap((s) => [...s.only, ...s.missing_in, ...s.other_values, ...s.checked_on]),
 );
 export const MODEL_OPTIONS = ALL_MODELS.filter((m) => BASE_MODELS.includes(m) || described.has(m));
 

@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # System Charge Volt Limit (V)
 
 ![alt text](system_charge_volt_limit_01.png)

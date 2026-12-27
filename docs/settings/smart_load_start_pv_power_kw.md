@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Start PV Power (kW)
 
 ![alt text](smart_load_start_pv_power_kw_01.png)

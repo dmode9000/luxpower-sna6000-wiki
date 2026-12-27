@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Charge Voltage(V) / Absorb Voltage(V)
 
 ###### (Напруга заряду / Напруга поглинання)

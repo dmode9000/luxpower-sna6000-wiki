@@ -1,3 +1,7 @@
+---
+other_values: [Geta]
+---
+
 # Equalization Voltage(V)
 
 ###### (Напруга вирівнювання / Еквалізація)
