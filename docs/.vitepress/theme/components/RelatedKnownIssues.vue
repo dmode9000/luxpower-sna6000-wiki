@@ -1,16 +1,23 @@
 <script setup lang="ts">
 // Попередження на сторінці налаштування, якщо якийсь баг посилається на неї через related_settings.
 // Актуальні проблеми — у жовтому блоці, повністю виправлені — окремим непомітним рядком.
+// Проблеми, які не проявляються на вибраній моделі, не показуємо.
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";
 import { STATUSES, isResolved } from "../../known-issues";
 import { data } from "../known-issues.data.mts";
+import { model } from "../model";
 
 const { page } = useData();
 
 const related = computed(() => {
   const slug = page.value.relativePath.match(/^settings\/(.+)\.md$/)?.[1];
-  return slug ? data.issues.filter((i) => i.related_settings.includes(slug)) : [];
+  if (!slug) return [];
+  return data.issues.filter(
+    (i) =>
+      i.related_settings.includes(slug) &&
+      !i.affected.some((a) => a.model === model.value && a.status === "not_affected"),
+  );
 });
 const open = computed(() => related.value.filter((i) => !isResolved(i)));
 const fixed = computed(() => related.value.filter((i) => isResolved(i)));

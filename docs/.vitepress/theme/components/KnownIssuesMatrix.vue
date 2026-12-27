@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Матриця «баг × модель» з фільтром за моделлю. Виправлені проблеми за замовчуванням сховані.
-// Стан фільтрів зберігається в ?model=...&fixed=1, щоб можна було дати посилання.
+// Модель спільна з перемикачем «Мій інвертор». Стан фільтрів є в ?model=...&fixed=1, щоб можна було дати посилання.
 import { computed, onMounted, ref } from "vue";
 import { withBase } from "vitepress";
 import {
@@ -14,34 +14,20 @@ import {
   type Issue,
 } from "../../known-issues";
 import { data } from "../known-issues.data.mts";
+import { MODEL_OPTIONS, model as selected, selectModel } from "../model";
 
-const selected = ref<string | null>(null);
 const showFixed = ref(false);
 
 onMounted(() => {
-  const params = new URLSearchParams(location.search);
-  const m = params.get("model");
-  if (m && (MODELS as readonly string[]).includes(m)) selected.value = m;
-  showFixed.value = params.get("fixed") === "1";
+  showFixed.value = new URLSearchParams(location.search).get("fixed") === "1";
 });
-
-function syncUrl() {
-  const url = new URL(location.href);
-  if (selected.value) url.searchParams.set("model", selected.value);
-  else url.searchParams.delete("model");
-  if (showFixed.value) url.searchParams.set("fixed", "1");
-  else url.searchParams.delete("fixed");
-  history.replaceState(history.state, "", url);
-}
-
-function select(model: string | null) {
-  selected.value = model;
-  syncUrl();
-}
 
 function toggleFixed() {
   showFixed.value = !showFixed.value;
-  syncUrl();
+  const url = new URL(location.href);
+  if (showFixed.value) url.searchParams.set("fixed", "1");
+  else url.searchParams.delete("fixed");
+  history.replaceState(history.state, "", url);
 }
 
 const entry = (issue: Issue, model: string) => issue.affected.find((a) => a.model === model);
@@ -85,8 +71,8 @@ const others = (issue: Issue) =>
 <template>
   <div class="ki-matrix">
     <div class="ki-filter" role="group" aria-label="Фільтр за моделлю">
-      <button :class="{ active: !selected }" @click="select(null)">Усі моделі</button>
-      <button v-for="m in MODELS" :key="m" :class="{ active: selected === m }" @click="select(m)">
+      <button :class="{ active: !selected }" @click="selectModel(null)">Усі моделі</button>
+      <button v-for="m in MODEL_OPTIONS" :key="m" :class="{ active: selected === m }" @click="selectModel(m)">
         {{ m }}
       </button>
       <label v-if="resolvedCount" class="ki-toggle">

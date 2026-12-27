@@ -21,8 +21,8 @@ if (build.status !== 0) {
 }
 
 // known-issues.data.mts лише попереджає про помилки у frontmatter; тут вважаємо їх помилкою.
-const warnings = [...new Set(output.split(/\r?\n/).filter((line) => line.includes("known-issues: ")))];
-if (warnings.length) console.error(warnings.join("\n") + "\n✖ Помилки у frontmatter відомих багів");
+const warnings = [...new Set(output.split(/\r?\n/).filter((line) => /(known-issues|settings): \//.test(line)))];
+if (warnings.length) console.error(warnings.join("\n") + "\n✖ Помилки у frontmatter");
 else console.log("✔ Збірка пройшла");
 
 const tests = node(["--test", "tests/*.test.mjs"], { stdio: "inherit" });

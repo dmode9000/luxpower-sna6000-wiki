@@ -1,5 +1,6 @@
 // Спільні довідники для розділу «Відомі баги» (docs/known-issues/).
 // Використовуються і в config.mts (сайдбар), і в компонентах теми.
+import { ALL_MODELS } from "./models";
 
 /** Моделі, що мають окремий стовпець у матриці. Інші моделі потрапляють у стовпець «Інші». */
 export const MODELS = ["SNA6000", "SNA Pro 6.5K", "Geta"] as const;
@@ -52,10 +53,10 @@ export interface Issue {
 
 const squash = (s: string) => s.toLowerCase().replace(/[\s.,_-]/g, "");
 
-/** "SNA 6000", "sna6000", "SNA Pro 6,5K" → канонічна назва з MODELS; інші назви без змін. */
+/** "SNA 6000", "sna6000", "SNA Pro 6,5K" → канонічна назва з ALL_MODELS; інші назви без змін. */
 export function canonicalModel(name: unknown): string {
   const raw = String(name ?? "").trim();
-  return MODELS.find((m) => squash(m) === squash(raw)) ?? raw;
+  return ALL_MODELS.find((m) => squash(m) === squash(raw)) ?? raw;
 }
 
 /** Приводить frontmatter сторінки бага до єдиного вигляду. Невідомі значення замінюються на дефолтні. */

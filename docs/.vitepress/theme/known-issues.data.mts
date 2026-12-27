@@ -7,15 +7,34 @@ import {
   normalizeIssue,
   type Issue,
 } from "../known-issues";
+import { ALL_MODELS } from "../models";
+
+export interface Setting {
+  title: string;
+  url: string;
+  /** Є лише в цих моделях. */
+  only: string[];
+  /** Спільне налаштування, але в цих моделях його немає. */
+  missing_in: string[];
+  /** Спільне налаштування, перевірене і на цих моделях. */
+  checked_on: string[];
+}
 
 export interface KnownIssuesData {
   issues: Issue[];
-  /** slug налаштування → заголовок і URL сторінки, для посилань «Пов'язані налаштування». */
-  settings: Record<string, { title: string; url: string }>;
+  /** slug налаштування → дані сторінки, для посилань «Пов'язані налаштування» і перемикача моделей. */
+  settings: Record<string, Setting>;
 }
 
 declare const data: KnownIssuesData;
 export { data };
+
+/** Список моделей із frontmatter сторінки налаштування. Невідомі назви — помилка для npm run check. */
+function modelList(value: unknown, where: string): string[] {
+  const list = [value ?? []].flat().map(String);
+  for (const m of list) if (!ALL_MODELS.includes(m)) console.warn(`${where}: невідома модель "${m}"`);
+  return list;
+}
 
 export default createContentLoader(["known-issues/*.md", "settings/*.md"], {
   includeSrc: true,
@@ -27,7 +46,15 @@ export default createContentLoader(["known-issues/*.md", "settings/*.md"], {
       const title = extractTitle(page.src ?? "") ?? page.url;
       const setting = page.url.match(/\/settings\/([^/.]+)(\.html)?$/);
       if (setting) {
-        settings[setting[1]] = { title, url: page.url };
+        const { only, missing_in, checked_on } = page.frontmatter;
+        const where = `settings: ${page.url}`;
+        settings[setting[1]] = {
+          title,
+          url: page.url,
+          only: modelList(only, where),
+          missing_in: modelList(missing_in, where),
+          checked_on: modelList(checked_on, where),
+        };
         continue;
       }
       if (!page.frontmatter.affected) continue; // index.md розділу
