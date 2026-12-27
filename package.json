@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"tests/*.test.mjs\"",
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
     "preview": "vitepress preview docs"
   },
   "keywords": [],

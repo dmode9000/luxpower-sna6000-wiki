@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-// Run after: VITEPRESS_BASE=/luxpower-sna6000-wiki/ npm run build
-const dist = new URL('../docs/.vitepress/dist/', import.meta.url).pathname;
+// Needs a fresh build: `npm run check` builds the site and runs all tests.
+const dist = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url));
 const site = 'https://dmode9000.github.io/luxpower-sna6000-wiki/';
 function htmlPages(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -14,7 +15,7 @@ function htmlPages(dir) {
   });
 }
 function urlFor(path) {
-  return site + relative(dist, path).replace(/(^|\/)index\.html$/, '$1');
+  return site + relative(dist, path).replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1');
 }
 
 test('sitemap lists every HTML content page once at the deployed URL', () => {

@@ -36,6 +36,9 @@ jobs:
           VITEPRESS_BASE: /luxpower-sna6000-wiki/
         run: npm run build
 
+      - name: Test
+        run: npm test
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
