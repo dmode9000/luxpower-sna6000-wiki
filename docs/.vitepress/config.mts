@@ -1,5 +1,71 @@
 // https://vitepress.dev/reference/site-config
-import { defineConfig } from "vitepress";
+import { defineConfig, type DefaultTheme } from "vitepress";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import type { Plugin } from "vite";
+import { fileURLToPath } from "node:url";
+import { CATEGORIES, STATUSES, extractTitle, isResolved, type Status } from "./known-issues";
+
+// Сайдбар розділу «Баги та особливості» будується з файлів docs/known-issues/*.md:
+// назва — з H1, група — з поля category у frontmatter. Повністю виправлені проблеми
+// (див. isResolved) потрапляють в окрему групу «✅ Виправлені» в кінці розділу.
+function knownIssuesSidebar(): DefaultTheme.SidebarItem {
+  const dir = fileURLToPath(new URL("../known-issues/", import.meta.url));
+  const pages = readdirSync(dir)
+    .filter((f) => f.endsWith(".md") && f !== "index.md")
+    .map((f) => {
+      const src = readFileSync(dir + f, "utf8");
+      const frontmatter = src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+      const category = frontmatter.match(/^category:\s*["']?(\w+)/m)?.[1] ?? "other";
+      const statuses = [...frontmatter.matchAll(/^\s*status:\s*["']?(\w+)/gm)]
+        .map((m) => m[1])
+        .filter((s): s is Status => s in STATUSES);
+      return {
+        text: extractTitle(src) ?? f,
+        link: `/known-issues/${f.replace(/\.md$/, "")}`,
+        category: category in CATEGORIES ? category : "other",
+        resolved: isResolved({ affected: statuses.map((status) => ({ model: "", status })) }),
+      };
+    })
+    .sort((a, b) => a.text.localeCompare(b.text, "uk"));
+
+  const items = (list: typeof pages) => list.map(({ text, link }) => ({ text, link }));
+  const open = pages.filter((p) => !p.resolved);
+  const fixed = pages.filter((p) => p.resolved);
+
+  const groups = Object.entries(CATEGORIES)
+    .map(([key, label]) => ({
+      text: label,
+      collapsed: true,
+      items: items(open.filter((p) => p.category === key)),
+    }))
+    .filter((g) => g.items.length);
+  if (fixed.length) groups.push({ text: "✅ Виправлені", collapsed: true, items: items(fixed) });
+
+  return {
+    text: "Баги та особливості",
+    collapsed: true,
+    items: [{ text: "Огляд по моделях", link: "/known-issues/" }, ...groups],
+  };
+}
+
+// Сайдбар обчислюється лише при завантаженні конфігу, тому в dev-режимі новий чи видалений файл
+// у known-issues/ не з'являвся б у меню. Коли такий файл додано або видалено, перезаписуємо config.mts
+// тим самим вмістом: VitePress бачить зміну конфігу і перезапускає сервер уже з новим сайдбаром.
+function knownIssuesSidebarReload(): Plugin {
+  const configFile = fileURLToPath(new URL("./config.mts", import.meta.url));
+  return {
+    name: "known-issues-sidebar-reload",
+    apply: "serve",
+    configureServer(server) {
+      const onFileListChange = (file: string) => {
+        if (/[\\/]known-issues[\\/][^\\/]+\.md$/.test(file)) {
+          writeFileSync(configFile, readFileSync(configFile));
+        }
+      };
+      server.watcher.on("add", onFileListChange).on("unlink", onFileListChange);
+    },
+  };
+}
 
 const base = process.env.VITEPRESS_BASE || "/";
 const isProd = process.env.NODE_ENV === "production";
@@ -342,6 +408,7 @@ export default defineConfig({
               { text: "Таблиця історії", link: "/troubleshooting/history_table" },
             ],
           },
+          knownIssuesSidebar(),
           {
             text: "FAQ Часті запитання",
             collapsed: true,
@@ -374,6 +441,10 @@ export default defineConfig({
     search: {
       provider: "local",
     },
+  },
+
+  vite: {
+    plugins: [knownIssuesSidebarReload()],
   },
 
   head: [

@@ -1,10 +1,15 @@
 import DefaultTheme from "vitepress/theme";
 import { inBrowser } from "vitepress";
 import MyLayout from "./MyLayout.vue";
+import KnownIssueStatus from "./components/KnownIssueStatus.vue";
+import KnownIssuesMatrix from "./components/KnownIssuesMatrix.vue";
 
 export default {
   ...DefaultTheme,
-  enhanceApp() {
+  enhanceApp({ app }) {
+    app.component("KnownIssueStatus", KnownIssueStatus);
+    app.component("KnownIssuesMatrix", KnownIssuesMatrix);
+
     if (!inBrowser) {
       return;
     }

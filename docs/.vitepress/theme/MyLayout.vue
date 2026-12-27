@@ -4,6 +4,7 @@ import { nextTick, onMounted, watch } from "vue";
 import { useRoute } from "vitepress";
 import mediumZoom from "medium-zoom";
 import "./medium-zoom.css";
+import RelatedKnownIssues from "./components/RelatedKnownIssues.vue";
 
 const { Layout } = DefaultTheme;
 const route = useRoute();
@@ -26,5 +27,9 @@ watch(
 </script>
 
 <template>
-  <Layout />
+  <Layout>
+    <template #doc-before>
+      <RelatedKnownIssues />
+    </template>
+  </Layout>
 </template>
