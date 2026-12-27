@@ -150,6 +150,10 @@ export default defineConfig({
                       { text: "Export to Grid", link: "/settings/export_to_grid" },
                       { text: "Export Power Percent(%)", link: "/settings/export_power_percent" },
                       { text: "Grid CT Connection", link: "/settings/grid_ct_connection" },
+                      {
+                        text: "CT Direction Reversed",
+                        link: "/settings/ct_direction_reversed",
+                      },
                     ],
                   },
                   {
