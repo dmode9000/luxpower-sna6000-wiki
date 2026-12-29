@@ -53,3 +53,19 @@
 ## Коли змінювати
 
 Вмикайте (`Enable`) цю функцію, якщо генератору не вистачає потужності для живлення окремих приладів, а доступної потужності сонячних панелей або батареї може вистачити для компенсації.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-generator-boost"></span>
+
+Для GEN звірте [`Gen Rated Power`](/settings/gen_max_input_power_w#gen-gen-rated-power), [`Discharge Current Limit`](/settings/discharge_current_limit_adc#gen-discharge-current-limit) і чинну автономну межу розряду. Якщо під час стрибка навантаження батарея заряджалася, спершу може впасти потужність заряду. Поки її зниження покриває різницю, переходу на розряд можна не побачити.
+
+[Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=generator-boost,gen-rated-power#gen-pairs)
+
+**Посібник GEN** · [Навантаження генератора та керування запуском · PDF, с. 26](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=26) · [Паспорт моделей 7K, 8K та 10K · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

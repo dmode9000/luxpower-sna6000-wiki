@@ -34,3 +34,19 @@
 
 > [!Warning] При невірному виборі:
 > Якщо виявляється невідповідність між тим, на яку фазу програмно налаштований інвертор, і тим, до якої фази він фізично підключений, система заблокує роботу і видасть попередження [`Warning 19`](/troubleshooting/warnings) чи помилку [`Fault 11`](/troubleshooting/faults#fault-11).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-set-composed-phase"></span>
+
+Для автономного виходу LOAD назви R, S, T відповідають A, B, C. Зміна дозволена у `Standby` або `Fault`. Якщо [`Set System Type`](/settings/set_system_type#gen-set-system-type) не допускає S чи T, GEN повертає R. Після відновлення мережі автоматичне визначення фази може оновити вибір.
+
+LCD · `Advanced → Phase` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=set-composed-phase,all-to-default#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

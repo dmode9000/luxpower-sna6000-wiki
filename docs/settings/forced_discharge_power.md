@@ -41,3 +41,19 @@ missing_in: [Geta]
 
 > [!WARNING] Підпорядкування командам BMS:
 > Яку б високу потужність ви тут не вказали, інвертор ніколи не перевищить апаратний ліміт розряду (`Discharge Current Limit`), який диктує сама батарея через кабель зв'язку (BMS). Якщо BMS з міркувань безпеки дозволяє віддавати лише 50А (близько 2.5 кВт), а ви встановите в налаштуваннях 5 кВт, інвертор ігноруватиме ваше налаштування і буде розряджати батарею потужністю 2.5 кВт.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-forced-discharge-power"></span>
+
+Крок 0,1 кВт. Наприклад, для штатного GEN 8K верхня межа становить 8,0 кВт. Під час примусового розряду цей параметр має пріоритет над звичайним завданням розряду. [`Weekly Forced Discharge`](/settings/weekly_schedule#gen-weekly-forced-discharge) підставляє потужність вибраного інтервалу. З [`Export PV Only`](/settings/forced_discharge_enable#gen-export-pv-only) потік із батареї може відрізнятися від завдання.
+
+LCD · `Discharge → Discharge power (kW)` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=forced-discharge-power,export-pv-only#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

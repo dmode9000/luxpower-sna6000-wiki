@@ -61,3 +61,51 @@ _(На РК-дисплеї інвертора налаштування поро�
 
 - **Взимку:** Рекомендуємо підняти `Charge Start SOC` (наприклад, до 50-60%), щоб генератор включався раніше та підтримував високий рівень автономності перед імовірними відключеннями.
 - **Влітку (з великим масивом сонячних панелей):** Опустіть `Charge Start SOC` до 15-20%, а `Charge End SOC` встановіть на рівні 50-60%. Це змусить інвертор брати мінімум енергії від генератора, залишаючи акумулятор напівпорожнім для того, щоб зранку він повністю зарядився від безкоштовної енергії сонця.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### Charge Start SOC {#gen-charge-start-soc}
+
+Для нового автозапуску потрібен SOC **строго нижче** Start. Пара Start і End у межах 0–100%, Start нижче End. За Start 0% звичайний запуск за SOC недосяжний.
+
+LCD · `Generator → Charge start SOC (%)` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=charge-start-soc,ac-couple-start-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=5#guide-limits)
+
+### Charge End SOC {#gen-charge-end-soc}
+
+На End запит автозапуску вже знімається. Кінець [дозволеного вікна](/settings/gen_time#gen-generator-auto-start-t1) може завершити цикл раніше. Окремо перевірте [`Manual Generator Start`](/settings/gen_port_function#gen-manual-generator-start).
+
+LCD · `Generator → Charge end SOC (%)` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=charge-end-soc,delta-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=5#guide-limits)
+
+### Charge Start Volt {#gen-charge-start-volt}
+
+Діапазон 40–57 В. При старті 49,0 В значення 49,0 В ще не дає нового запиту. Для звичайного AC Charge на мережі рівності з нижнім порогом за напругою достатньо.
+
+LCD · `Generator → Charge start Volt (V)` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=charge-start-volt,manual-generator-start#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=6#guide-limits)
+
+### Charge End Volt {#gen-charge-end-volt}
+
+Діапазон 42–59 В. Різниця між End та Start щонайменше 2 В. При старті 49,0 В завершення на 51,0 В допустиме, на 50,9 В — ні. На самому порозі End умова зупинки вже виконана.
+
+LCD · `Generator → Charge end Volt (V)` · [Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=charge-end-volt,charge-start-volt#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=6#guide-limits)
+
+### Коли автоматика попросить запуск {#gen-example-gen-port-function-22}
+
+Приклад для порту GEN у ролі Generator. Звичайної мережі немає. Є лише одне вікно з 06:00 до 08:00, `Charge Start SOC` 30%, `Charge End SOC` 80%. Без ручного чи захисного запиту.
+
+| Ситуація | Що робить GEN | Як це пояснити |
+| --- | --- | --- |
+| 05:59 · 25% | Очікування | Стартовий поріг пройдено, проте вікно ще закрите. |
+| 06:00 · 30% | Нового запиту немає | Потрібен рівень нижче 30%. |
+| 06:05 · 29% | Є підстава для запуску | Сумісний контролер двигуна має прийняти команду. |
+| 07:00 · 55% | Цикл може тривати | Повернення вище 30% не завершує вже розпочатий цикл. |
+| 08:00 · 75% | Є підстава зупинити автоматичний цикл | Вікно завершилось раніше, ніж батарея досягла 80%. |
+
+Якби SOC досяг 80% о 07:40, умова завершення виникла б раніше. [`Manual Generator Start`](/settings/gen_port_function#gen-manual-generator-start) може дати запит поза годинами. Для генератора на GRID перевірте Micro-Grid. При зникненні мережі виробник також описує розряд до відсічення та вимогу примусового заряду від батареї. Не вважайте закрите вікно гарантією відсутності пуску.
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42) · [Умови запуску та зупинки · PDF, с. 27](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=27)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

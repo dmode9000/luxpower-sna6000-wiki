@@ -98,6 +98,16 @@ export default defineConfig({
             collapsed: false,
             items: [
               {
+                text: "GEN-LB-EU 7–10K",
+                collapsed: true,
+                items: [
+                  { text: "Покажчик налаштувань", link: "/settings/gen_lb_eu" },
+                  { text: "Working Mode · пріоритети", link: "/settings/gen_working_modes" },
+                  { text: "Delta SOC / Delta Voltage", link: "/settings/delta_soc_voltage" },
+                  { text: "Weekly Schedule / Half-hour Schedule", link: "/settings/weekly_schedule" },
+                ],
+              },
+              {
                 text: "Model Setting",
                 collapsed: true,
                 items: [{ text: "Rule", link: "/settings/rule" }],
@@ -106,10 +116,12 @@ export default defineConfig({
                 text: "Application Setting",
                 collapsed: true,
                 items: [
+                  { text: "CT/Meter Setting", link: "/settings/ct_meter_setting" },
                   {
                     text: "General",
                     collapsed: true,
                     items: [
+                      { text: "Time / LCD Password / MODBUS addr", link: "/settings/gen_device" },
                       { text: "Restart Inverter", link: "/settings/restart_inverter" },
                       { text: "Buzzer Enable", link: "/settings/buzzer_enable" },
                       {
@@ -124,6 +136,7 @@ export default defineConfig({
                     text: "EPS Output",
                     collapsed: true,
                     items: [
+                      { text: "Power Backup / Seamless EPS switching", link: "/settings/power_backup" },
                       { text: "EPS Voltage Set", link: "/settings/eps_voltage_set" },
                       { text: "EPS Frequency Set", link: "/settings/eps_frequency_set" },
                       { text: "AC Input Range", link: "/settings/ac_input_range" },
@@ -173,6 +186,7 @@ export default defineConfig({
                 text: "Battery Setting",
                 collapsed: true,
                 items: [
+                  { text: "Battery Parameters", link: "/settings/battery_parameters" },
                   { text: "Battery Type", link: "/settings/battery_type" },
                   { text: "Lithium Type", link: "/settings/lithium_type" },
                   { text: "Lead-acid Capacity", link: "/settings/lead_acid_capacity" },
@@ -183,6 +197,7 @@ export default defineConfig({
                     text: "Charging",
                     collapsed: true,
                     items: [
+                      { text: "Batt Charge Control / Charge Voltage Limitation", link: "/settings/batt_charge_control" },
                       {
                         text: "Charge Current Limit(Adc)",
                         link: "/settings/charge_current_limit_adc",
@@ -201,6 +216,7 @@ export default defineConfig({
                     text: "Discharging",
                     collapsed: true,
                     items: [
+                      { text: "Start Discharge P_import / Discharge Power Rate", link: "/settings/start_discharge_p_import" },
                       {
                         text: "Batt Discharge Control",
                         link: "/settings/batt_discharge_control",
@@ -267,10 +283,14 @@ export default defineConfig({
                 text: "Working Mode Setting",
                 collapsed: true,
                 items: [
+                  { text: "Grid Peak Shaving", link: "/settings/grid_peak_shaving" },
+                  { text: "Charge First (PV)", link: "/settings/charge_first_pv" },
+                  { text: "Battery Backup Mode / Quick Charge", link: "/settings/battery_backup_mode" },
                   {
                     text: "AC Charge",
                     collapsed: true,
                     items: [
+                      { text: "AC Charge Enable", link: "/settings/ac_charge_enable" },
                       {
                         text: "AC Charge Battery Current",
                         link: "/settings/ac_charge_battery_current",
@@ -330,10 +350,12 @@ export default defineConfig({
                 text: "Gen Function",
                 collapsed: true,
                 items: [
+                  { text: "Dark Start / Dry Contact Mode", link: "/settings/dark_start" },
                   {
                     text: "Generator",
                     collapsed: true,
                     items: [
+                      { text: "GEN Port Function / Micro-Grid", link: "/settings/gen_port_function" },
                       { text: "Generator Boost", link: "/settings/gen_generator_boost" },
                       {
                         text: "Generator Charge Type",
@@ -382,9 +404,20 @@ export default defineConfig({
                 ],
               },
               {
+                text: "Grid Setting",
+                collapsed: true,
+                items: [
+                  { text: "Grid Connect / Grid Protection", link: "/settings/grid_connect" },
+                  { text: "Active Power Control", link: "/settings/active_power_control" },
+                  { text: "Reactive Power Control", link: "/settings/reactive_power_control" },
+                ],
+              },
+              {
                 text: "Other Setting",
                 collapsed: true,
                 items: [
+                  { text: "Protection Setting / Tests", link: "/settings/protection_setting" },
+                  { text: "Calibration", link: "/settings/gen_calibration" },
                   { text: "Fan speed slope", link: "/settings/fan_speed_slope" },
                   { text: "Fan Max Speed(%)", link: "/settings/fan_max_speed" },
                   { text: "CT Power Offset(W)", link: "/settings/ct_power_offset" },

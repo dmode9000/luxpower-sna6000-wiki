@@ -1,5 +1,5 @@
 ---
-other_values: [Geta]
+other_values: [Geta, GEN]
 ---
 
 # Stop Charge First Volt (V)
@@ -41,3 +41,19 @@ _(На РК-дисплеї це налаштування знаходиться 
 ## Коли змінювати:
 
 Налаштовуйте цей параметр (наприклад, встановіть **53.5 В – 54.0 В** залежно від рекомендацій виробника вашої АКБ), якщо у вас акумулятор без комунікації і ви хочете, щоб після досягнення ним стадії повного заряду (напруги Float або Absorption) інвертор самостійно змінив пріоритет із заряджання батареї на економію коштів — живлення споживачів та експорт надлишків сонця в мережу.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-stop-charge-first-volt"></span>
+
+Для добового `Charge First (PV)` межі 48,0–59,0 В. За цілі 55,0 В та `Delta Voltage` 2,0 В повторний дозвіл з’являється при 53,0 В або нижче. Для [`Weekly Charge First (PV)`](/settings/weekly_schedule#gen-weekly-charge-first) перевірте власну ціль інтервалу й [умову першого запуску](/settings/weekly_schedule#guide-weekly-start).
+
+LCD · `Charge → Stop charge first Volt (V)` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=stop-charge-first-volt,delta-voltage#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42) · [Пріоритет заряду від PV · PDF, с. 37](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=37)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

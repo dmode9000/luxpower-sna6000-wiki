@@ -52,3 +52,25 @@ _(На РК-дисплеї інвертора головний перемика�
 ## Коли змінювати:
 
 Вмикайте та налаштовуйте цей режим виключно тоді, коли ви робите модернізацію об'єкта, де вже встановлена робоча мережева сонячна станція (що підтримує регулювання через сзув частоти). Це дозволить вам додати до неї резервне живлення за допомогою інвертора та акумуляторів LuxPower без необхідності перепідключати сонячні панелі (PV) від старого інвертора до нового.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-ac-couple"></span>
+
+<span id="gen-ac-couple"></span>
+
+Після ввімкнення перевірте [`Reuse of PV CT`](/settings/ct_meter_setting#gen-reuse-of-pv-ct). GEN може змінити `None` на `AC Coupling`. Тоді у звичайному мережевому режимі контролер може взяти нуль із непідключеного CT2, хоча енергія надходить на порт. Без зовнішнього датчика обліку порту відповідає `None`. Після вимкнення режиму попереднє значення може не відновитися.
+
+Пару порогів AC Couple вибирає [`Batt Discharge Control`](/settings/batt_discharge_control#gen-batt-discharge-control), навіть якщо енергія йде на заряд. У паралельній системі дозвіл може надходити від групи. Для експорту додатково потрібні [`Grid Sell Back`](/settings/export_to_grid#gen-grid-sell-back), ненульова межа експорту та відсутність блокування через `Micro-Grid` або `Fast Zero Export`.
+
+**Як перевірити перевищення ліміту.** GEN може окремо обчислювати команду струму від AC Couple. Порівнюйте імпорт GRID, навантаження, PV і потужність іншого інвертора за одну мить. За 2 кВт мережевого заряду й 1,5 кВт від іншого джерела сумарні 3,5 кВт до втрат ще не свідчать про перевищення [`AC Charge Power`](/settings/ac_charge_enable#gen-ac-charge-power).
+
+LCD · `Advanced → AC couple` · [Зв’язки з іншими налаштуваннями (17)](/settings/gen_working_modes?pair=ac-couple,smart-load#gen-pairs)
+
+**Посібник GEN** · [AC Couple з мережею та без неї · PDF, с. 28](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=28) · [Назви в Advanced · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

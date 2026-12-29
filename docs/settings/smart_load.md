@@ -84,3 +84,34 @@ _(На РК-дисплеї інвертора увімкнення та всі �
 ## Коли змінювати:
 
 Вмикайте та налаштовуйте Smart Load, коли ваша сонячна станція генерує більше енергії, ніж ви встигаєте споживати (особливо влітку), і ви хочете автоматизувати безкоштовне нагрівання води чи зарядку електротранспорту, не витрачаючи при цьому резерв батареї, потрібний для нічного часу.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-smart-load"></span>
+
+<span id="gen-smart-load"></span>
+
+На GEN розрізняйте три функції. `Smart Load` керує живленням через силовий порт, `Spec Load` у [`Reuse of PV CT`](/settings/ct_meter_setting#gen-reuse-of-pv-ct) визначає, як врахувати споживання через CT2, а `Dry Contact Mode` керує контактом DRY. Якщо порт зайнятий джерелом, збережені пороги навантаження самі не змінять його роль.
+
+Приклад для GEN з мережею після затримки перемикання. Start 80%, End 70%, `Start PV Power` 2 кВт. Після першого рядка `Grid Always On` вимкнено.
+
+| Умови | Результат |
+| --- | --- |
+| Grid Always On увімкнено, 35%, ніч | Мережа може тримати вихід під напругою, попри обидва пороги. |
+| Grid Always On вимкнено, SOC зріс до 79%, PV 3 кВт | Потужності достатньо, батарейна умова ще не виконана. |
+| SOC 80%, PV 1,9 кВт | Батарея дозволяє запуск, але PV ще замало. |
+| SOC 80%, PV 2 кВт | Обидві рівності достатні. Вихід може ввімкнутися після затримки. |
+| SOC знизився до 75%, PV 2 кВт | Попередній дозвіл зберігається. |
+| SOC знизився до 70% | Батарейна умова вимикається. Для повторного запуску знову потрібно 80%. |
+
+Перевірте [`Start PV Power`](/settings/smart_load_start_pv_power_kw#gen-start-pv-power) і [пару порогів](/settings/smart_load_start_stop#gen-smart-load-start-soc).
+
+LCD · `Advanced → Smart load` · [Зв’язки з іншими налаштуваннями (11)](/settings/gen_working_modes?pair=smart-load,ac-couple#gen-pairs)
+
+**Посібник GEN** · [Умови Smart Load · PDF, с. 39](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=39) · [Назви в Advanced · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

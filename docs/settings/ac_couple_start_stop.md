@@ -49,3 +49,49 @@ _(На РК-дисплеї ці параметри налаштовуються 
 ## Коли змінювати:
 
 Коли потрібно розширити чи звузитии пороги батареї за яких буде працювати мережевий інвертор в режимі [AC Couple](/settings/ac_couple).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### AC Couple Start SOC {#gen-ac-couple-start-soc}
+
+Дозвіл з’являється вже **на Start** або нижче. Для LuxCloud межі 0–80%, у контролері 0–100%. Крок 1 відсотковий пункт. Start має бути строго нижчим за End. [`Delta SOC`](/settings/delta_soc_voltage#gen-delta-soc) ці пороги не пересуває.
+
+LCD · `AC couple → Start SOC (%)` · [Зв’язки з іншими налаштуваннями (6)](/settings/gen_working_modes?pair=ac-couple-start-soc,charge-start-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=9#guide-limits)
+
+### AC Couple End SOC {#gen-ac-couple-end-soc}
+
+На End дозвіл знімається. У формі максимум 100%, у збережених даних можливе значення до 255. За пари 100 і 101 звичайний SOC завжди задовольняє старт і не досягає зупинки. Обмеження BMS і вибір ролі порту залишаються чинними.
+
+LCD · `AC couple → End SOC (%)` · [Зв’язки з іншими налаштуваннями (1)](/settings/gen_working_modes?pair=ac-couple-end-soc,ac-couple-start-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=9#guide-limits)
+
+### AC Couple Start Volt {#gen-ac-couple-start-volt}
+
+У LuxCloud 40–52 В, у контролері 40,0–59,5 В. На самій стартовій напрузі дозвіл уже можливий. Для [`Charge Start Volt`](/settings/gen_charge_start_stop#gen-charge-start-volt) генератора порівняння інше.
+
+LCD · `AC couple → Start Volt (V)` · [Зв’язки з іншими налаштуваннями (3)](/settings/gen_working_modes?pair=ac-couple-start-volt,ac-couple-start-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=10#guide-limits)
+
+### AC Couple End Volt {#gen-ac-couple-end-volt}
+
+У LuxCloud до 56 В. У контролері 42,0–80,0 В, крок для обох напруг 0,1 В. Різниця між End і Start щонайменше 2,0 В. Пара 59,5 і 80 В може трапитися в початкових даних. Недосяжний End залишає активним дозвіл джерела. Напругу заряду батареї за цим числом не задають.
+
+LCD · `AC couple → End Volt (V)` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=ac-couple-end-volt,ac-couple-start-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=10#guide-limits)
+
+### Що відбувається з мережевим інвертором {#gen-example-ac-couple-24}
+
+Розглянемо сумісне зовнішнє джерело на GEN. Воно виробляє 4 кВт, будинок споживає 2 кВт.
+
+| Ситуація | Що робить GEN | Як це пояснити |
+| --- | --- | --- |
+| Мережа доступна | Надлишок 2 кВт може заряджати батарею | Решту можна віддати в мережу лише у дозволених межах. |
+| Мережі немає, батарея приймає 2 кВт | Баланс можна втримати локально | GEN працює з резервною лінією LOAD. |
+| Мережі немає, батарея приймає тільки 0,5 кВт | Потрібно зменшити генерацію приблизно на 1,5 кВт | GEN може змінювати частоту. Зовнішній інвертор повинен підтримувати відповідну реакцію. |
+
+`AC Couple` Start і End керують локальним запитом за батареєю. На роботу з мережею окремо впливають умови експорту, а в групі можливе спільне керування. Цими двома порогами не задають потужність зовнішнього інвертора.
+
+**Посібник GEN** · [AC Couple з мережею та без неї · PDF, с. 28](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=28)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

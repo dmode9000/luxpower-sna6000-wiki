@@ -8,10 +8,15 @@ import { model } from "../model";
 
 const { page } = useData();
 
+const genSection = computed(() => {
+  const slug = page.value.relativePath.match(/^settings\/(.+)\.md$/)?.[1];
+  return (!model.value || model.value === "GEN") && slug && data.settings[slug]?.hasGenSection;
+});
+
 const text = computed(() => {
   const slug = page.value.relativePath.match(/^settings\/(.+)\.md$/)?.[1];
   const setting = slug && data.settings[slug];
-  if (!setting) return "";
+  if (!setting) return page.value.relativePath === "index.md" && model.value ? `Мій інвертор · ${model.value}` : "";
 
   const m = model.value;
   if (setting.only.length) return m && setting.only.includes(m) ? "" : `Лише для ${setting.only.join(", ")}`;
@@ -27,7 +32,11 @@ const text = computed(() => {
 </script>
 
 <template>
-  <p v-if="text" class="model-notice">{{ text }}</p>
+  <p v-if="genSection" class="model-notice">
+    <a href="#gen-lb-eu">Особливості GEN-LB-EU 7–10K ↓</a>
+    <span v-if="model === 'GEN'"> · Для GEN звірте назви, межі й умови в цьому розділі.</span>
+  </p>
+  <p v-else-if="text" class="model-notice">{{ text }}</p>
 </template>
 
 <style scoped>

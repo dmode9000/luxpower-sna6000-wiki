@@ -44,3 +44,27 @@ _(На РК-дисплеї інвертора цей параметр відоб
 ## Коли змінювати:
 
 Налаштовуйте цей параметр під час першого пусконалагодження системи разом із [`Absorb Voltage(V)`](/settings/absorb_voltage) для свинцево-кислотних акумуляторів. Заводське значення 54.0 В є безпечним стандартом для більшості випадків, але якщо виробник вашої батареї чітко вимагає іншого рівня для буферного режиму (наприклад, 54.4 В або 53.6 В), обов'язково змініть його для забезпечення максимального терміну служби батарейного масиву.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### Float Voltage {#gen-float-voltage}
+
+Форма LuxCloud показує 50–56 В. Контролер приймає від 48,0 В до [`Absorb Voltage`](/settings/absorb_voltage#gen-absorb-voltage) включно з кроком 0,1 В. Якщо обидві напруги однакові, за самою напругою перехід на підтримання можна не помітити.
+
+LCD · `Charge → Lead-acid → Float voltage (V)` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=float-voltage,battery-type#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=13#guide-limits)
+
+### Float Charge Current Threshold {#gen-float-charge-current-threshold}
+
+Для свинцевої батареї діапазон 0,01–2,55 C, крок 0,01 C. GEN множить частку на [розрахункову ємність](/settings/lead_acid_capacity#gen-lead-acid-capacity), а отриманий струм — на `Absorb Voltage`. Мінімальний поріг порівняння становить 100 Вт.
+
+Для переходу потрібна потужність **строго нижче** порога протягом 5 001 послідовної перевірки, достатня напруга та запас до іншого обмеження. Після 15 001 перевірки без потрібних умов ознака скидається. Кількість перевірок не дорівнює кількості секунд.
+
+[Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=float-charge-current-threshold,lead-acid-capacity#gen-pairs)
+
+**Посібник GEN** · [Lead-acid · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

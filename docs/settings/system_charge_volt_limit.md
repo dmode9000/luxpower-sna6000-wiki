@@ -47,3 +47,19 @@ _(На РК-дисплеї інвертора цей глобальний лім
 ## Коли змінювати:
 
 Зазвичай цей параметр залишають на рівні за замовчуванням, або роблять дещо більшим за запит напруги BMS. Змінюйте його у випадку використання свинцево-кислотних АКБ або літієвих "самозбірок" без підключення кабелю зв'язку, коли вам потрібно встановити жорстку верхню межу (відсічку) напруги.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-system-charge-volt-limit"></span>
+
+На GEN 40,0–59,5 В, крок 0,1 В. За вибору `Voltage` у [`Batt Charge Control`](/settings/batt_charge_control#gen-batt-charge-control) порівнюється напруга, яку вимірює конкретний інвертор. У паралельній групі спільний показ може відрізнятися.
+
+При `Stop AC Charge Volt` 57 В і загальній межі 55 В заряд може припинитися вже на 55 В. З `Delta Voltage` 2 В загальний дозвіл повертається при 53 В або нижче. Для нового циклу ще потрібна умова [`AC Charge Based On`](/settings/ac_charge_based_on#gen-ac-charge-based-on).
+
+[Зв’язки з іншими налаштуваннями (11)](/settings/gen_working_modes?pair=system-charge-volt-limit,charge-voltage-limitation#gen-pairs)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

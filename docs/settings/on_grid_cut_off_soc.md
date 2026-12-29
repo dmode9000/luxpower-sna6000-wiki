@@ -54,3 +54,21 @@ _(На РК-дисплеї інвертора це налаштування зн
 
 - **Взимку або під час графіків відключень:** піднімайте `On-Grid Cut-off SOC` до 80-100%, щоб інвертор не розряджав батарею нижче заданого рівня і ви завжди зустрічали блекаут з достатньо зарядженим акумулятором.
 - **Влітку або коли мережа стабільна:** опускайте до 30-50%, щоб максимально використовувати накопичену за день сонячну енергію у вечірній та нічний час, зменшуючи рахунки за електроенергію.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-on-grid-cut-off-soc"></span>
+
+Форма GEN приймає 0–90%, не нижче [`Off-Grid Cut-Off SOC`](/settings/off_grid_cut_off_soc#gen-off-grid-cut-off-soc). При збереженні [`Start Peak-Shaving SOC 1`](/settings/grid_peak_shaving#gen-start-peak-shaving-soc-1) має бути **вище** цієї межі. Для [`Start Peak-Shaving SOC 2`](/settings/grid_peak_shaving#gen-start-peak-shaving-soc-2) та тижневого порога допустима рівність. Старі значення можуть залишитися без змін.
+
+Окремий запит пріоритету PV можливий на 10 пунктів нижче мережевої межі, щонайменше при 0%. За межі 30% та `Delta SOC` 5 пунктів цей запит з’являється на 20% і знімається на 25%. Дозвіл звичайного розряду після його зупинки повертається на 35%.
+
+LCD · `Discharge → On-grid Cut-off (%)` · [Зв’язки з іншими налаштуваннями (14)](/settings/gen_working_modes?pair=on-grid-cut-off-soc,delta-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=11#guide-limits)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

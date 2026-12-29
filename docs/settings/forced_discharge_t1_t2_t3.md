@@ -43,3 +43,31 @@ missing_in: [Geta]
 ## Коли змінювати:
 
 Налаштовуйте ці періоди тоді, коли ви активуєте загальну функцію примусового розряду ([`Forced Discharge Enable`](/settings/forced_discharge_enable)). Коригуйте години, якщо у вашому регіоні змінилися тарифи, або якщо взимку вечірній пік споживання настає раніше, ніж влітку, щоб оптимізувати ваш прибуток від експорту електроенергії.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### Forced Discharge T1 {#gen-forced-discharge-t1}
+
+Усі три добові інтервали мають спільні потужність та пороги. Першу хвилину враховано, останню виключено. Відкрите вікно може дати дозвіл [`Export PV Only`](/settings/forced_discharge_enable#gen-export-pv-only) навіть за вимкненого примусового розряду.
+
+LCD · `Discharge → Forced discharge → Time 1` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=forced-discharge-t1,ac-charge-enable#gen-pairs)
+
+### Forced Discharge T2 {#gen-forced-discharge-t2}
+
+Під час перетину вікон T1 і T2 додаткового завдання потужності немає. Щоб задати різні цілі для інтервалів, перевірте [`Weekly Forced Discharge`](/settings/weekly_schedule#gen-weekly-forced-discharge).
+
+LCD · `Discharge → Forced discharge → Time 2` · [Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=forced-discharge-t2,stop-discharge-soc#gen-pairs)
+
+### Forced Discharge T3 {#gen-forced-discharge-t3}
+
+Якщо після завершення T3 режим ще активний, перевірте [`Half-hour Schedule`](/settings/weekly_schedule#gen-half-hour-schedule) і вікна поточного дня. За відсутності примусового розряду будинок усе ще може отримувати енергію через `Self Consumption`.
+
+LCD · `Discharge → Forced discharge → Time 3` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=forced-discharge-t3,forced-discharge-power#gen-pairs)
+
+**Посібник GEN** · [Приклад екрана · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

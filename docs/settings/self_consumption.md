@@ -39,3 +39,31 @@
 
 > [!Note]✍️ Примусовий розряд
 > В цьому режимі також можна налаштувати примусовий розряд батареї фіксованою потужністю. Детальніше у налаштуванні [`Forced Discharge Enable`](forced_discharge_enable).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-self"></span>
+
+<span id="gen-charge-last"></span>
+
+<span id="guide-charge-last"></span>
+
+За дозволеного продажу й увімкненого `Charge Last` експорт отримує пріоритет перед зарядом з надлишку PV. З вимкненим експортом різниці може не бути. Активний резерв Peak, Backup, пріоритет заряду чи примусовий розряд можуть тимчасово заблокувати дію перемикача без зміни його стану.
+
+| Вибір | Спочатку | Потім | Залишок |
+| --- | --- | --- | --- |
+| Self Consumption | Будинок | Батарея | Експорт |
+| Charge Last | Будинок | Експорт | Батарея |
+| PV Charge Priority | Батарея | Будинок | Експорт |
+
+Якщо `AC Charge` діє 00:00–07:00 і досяг цілі о 05:00, дія `Charge Last` може залишатися заблокованою до 07:00. Докладніше про [одночасну роботу режимів](/settings/gen_working_modes#guide-examples).
+
+LCD · `Advanced → Charge last` · [Зв’язки з іншими налаштуваннями (12)](/settings/gen_working_modes?pair=charge-last,ac-charge-enable#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

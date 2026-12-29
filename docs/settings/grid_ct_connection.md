@@ -1,5 +1,5 @@
 ---
-missing_in: [Geta]
+missing_in: [Geta, GEN]
 ---
 
 # Grid CT Connection

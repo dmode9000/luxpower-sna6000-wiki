@@ -1,8 +1,14 @@
 <script setup lang="ts">
 // Перемикач «Мій інвертор» над боковим меню.
+import { useRouter } from "vitepress";
 import { MODEL_OPTIONS, model, selectModel } from "../model";
 
-const onChange = (e: Event) => selectModel((e.target as HTMLSelectElement).value || null);
+const router = useRouter();
+function onChange(e: Event) {
+  // На телефоні зміна моделі лише в межах статті не змінює route.path.
+  document.querySelector<HTMLElement>(".VPBackdrop.backdrop")?.click();
+  return selectModel((e.target as HTMLSelectElement).value || null, router);
+}
 </script>
 
 <template>
@@ -11,7 +17,7 @@ const onChange = (e: Event) => selectModel((e.target as HTMLSelectElement).value
       Мій інвертор
       <select :value="model ?? ''" @change="onChange">
         <option value="">Усі моделі</option>
-        <option v-for="m in MODEL_OPTIONS" :key="m" :value="m">{{ m }}</option>
+        <option v-for="m in MODEL_OPTIONS" :key="m" :value="m">{{ m === "GEN" ? "GEN-LB-EU 7–10K" : m }}</option>
       </select>
     </label>
   </div>

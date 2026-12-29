@@ -30,3 +30,25 @@
 
 > [!NOTE] Залежні параметри
 > Щоб функція спрацювала, крім самого часу, мають бути налаштовані ліміти старту та зупинки ([`Charge Start Volt/SOC`](/settings/gen_charge_start_stop) та [`Charge End Volt/SOC`](/settings/gen_charge_start_stop)).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### Generator Auto Start T1 {#gen-generator-auto-start-t1}
+
+У GEN обидва вікна працюють з однією парою порогів. Діапазон 00:00–23:59, крок хвилина. На початку вікна SOC або напруга мають бути **нижчими** за [відповідний Start](/settings/gen_charge_start_stop#gen-charge-start-soc). Кінцева хвилина вже поза вікном.
+
+[Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=generator-auto-start-t1,manual-generator-start#gen-pairs)
+
+### Generator Auto Start T2 {#gen-generator-auto-start-t2}
+
+Вікно 22:00–06:00 охоплює північ. Якщо генератор запустився поза обома вікнами, перевірте [`Manual Generator Start`](/settings/gen_port_function#gen-manual-generator-start). Запит, який очікував за наявності мережі, може спрацювати після її зникнення навіть при високому SOC.
+
+[Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=generator-auto-start-t2,manual-generator-start#gen-pairs)
+
+**Посібник GEN** · [Умови запуску та зупинки · PDF, с. 27](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=27)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

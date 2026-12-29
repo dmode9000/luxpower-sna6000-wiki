@@ -28,3 +28,19 @@
 - **Коли змінювати:** Змінювати це значення на 60 Гц потрібно виключно у випадку, якщо ви встановлюєте інвертор у країні з відповідним мережевим стандартом (наприклад, США, Канада чи деякі країни Латинської Америки), або ж якщо до виходу EPS підключене специфічне обладнання з цих країн, яке суворо вимагає живлення 60 Гц.
 
 > [!Note] Для України та країн Європи це значення завжди повинно залишатися на рівні 50 Гц.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-grid-frequency"></span>
+
+У GEN цей пункт має назву `Grid Frequency`. Після переходу між 50 і 60 Гц контролер може відновити типові частотні пороги та вимкнути `Voltage-Active Power Mode`. Звірте [`Rule`](/settings/rule#gen-rule) й [умови Volt-Watt](/settings/active_power_control#guide-eu-volt-watt).
+
+LCD · `Advanced → Grid Freq` · [Зв’язки з іншими налаштуваннями (9)](/settings/gen_working_modes?pair=grid-frequency,over-frequency-droop-dbof#gen-pairs)
+
+**Посібник GEN** · [Назви в Advanced · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

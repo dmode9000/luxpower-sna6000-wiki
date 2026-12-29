@@ -1,5 +1,5 @@
 ---
-other_values: [Geta]
+other_values: [Geta, GEN]
 ---
 
 # Charge Current Limit (Adc)
@@ -44,3 +44,19 @@ _(На дисплеї інвертора загальний ліміт стру�
 
 - Налаштовуйте цей параметр під час першого запуску системи, щоб обмежити зарядний струм до безпечних значень згідно документації від виробника, особливо якщо ви використовуєте свинцево-кислотні акумулятори або літієві "самозбірки" без кабелю комунікації.
 - Зменшуйте його, якщо ви свідомо хочете "розтягнути" процес її заряджання та заряджати акумулятор меншими струмами (наприклад, 20А або 30А), щоб зменшити теплове навантаження на систему та подовжити термін служби комірок.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-charge-current-limit"></span>
+
+У формі GEN 0–250 А. На LCD у `Charge` це загальний ліміт. Схожа назва в `Generator` стосується лише [`Batt Charge Current Limit`](/settings/gen_charge_battery_current_a#gen-batt-charge-current-limit). За активного [`AC Couple`](/settings/ac_couple#gen-ac-couple) можливий окремий розрахунок команди струму. Щоб перевірити обмеження, звірте фактичний струм і дозвіл BMS за той самий час.
+
+LCD · `Charge → Bat charge current limit (A)` · [Зв’язки з іншими налаштуваннями (13)](/settings/gen_working_modes?pair=charge-current-limit,ac-couple#gen-pairs)
+
+**Посібник GEN** · [Basic та Charge · PDF, с. 41](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=41) · [Паспорт моделей 7K, 8K та 10K · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

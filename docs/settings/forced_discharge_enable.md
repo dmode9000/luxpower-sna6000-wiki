@@ -51,3 +51,27 @@ missing_in: [Geta]
 
 > [!WARNING] Не плутати з автономним режимом:
 > Не вмикайте `Forced Discharge`, якщо ви просто хочете, щоб акумулятор живив ваш будинок уночі або під час блекаутів. Інвертор чудово робить це автоматично в автономному режимі ([`Self Consumption`](/settings/self_consumption)). Примусовий розряд потрібен саме для генерації в мережу (експорт), що може швидко і марно виснажити ваш акумулятор, якщо ви активуєте цю функцію помилково.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-forced"></span>
+
+### Forced Discharge Enable {#gen-forced-discharge-enable}
+
+Активний резерв Peak, AC Charge чи пріоритет заряду від PV можуть відкласти розряд до середини відкритого вікна. Після їх завершення GEN перевіряє поріг повторного запуску. Див. [пріоритети та приклади](/settings/gen_working_modes#guide-examples).
+
+LCD · `Discharge → Forced discharge` · [Зв’язки з іншими налаштуваннями (16)](/settings/gen_working_modes?pair=forced-discharge-enable,ac-charge-enable#gen-pairs)
+
+### Export PV Only {#gen-export-pv-only}
+
+У деяких меню назва `PV Sell First`. Спільні години розряду можуть використовуватися для продажу сонячної енергії навіть з вимкненим `Forced Discharge Enable`. Потрібні [`Grid Sell Back`](/settings/export_to_grid#gen-grid-sell-back) та доступна потужність PV. При обох активних перемикачах внутрішнє завдання 100% не означає команду повністю розрядити батарею. Живлення будинку від АКБ залежить від власних порогів.
+
+[Зв’язки з іншими налаштуваннями (9)](/settings/gen_working_modes?pair=export-pv-only,grid-sell-back-power#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

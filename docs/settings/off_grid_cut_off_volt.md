@@ -49,3 +49,21 @@ _(На РК-дисплеї інвертора це налаштування зн
 ## Коли змінювати:
 
 Встановлюйте цей параметр під час першого запуску системи, якщо ви використовуєте свинцево-кислотні акумулятори або літієві "самозбірки" без кабелю зв'язку з інвертором. Збільшуйте напругу відключення, якщо хочете уникнути надмірного розряду.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-off-grid-cut-off-volt"></span>
+
+Діапазон 40–56 В, не вище [`On-Grid Cut-Off Volt`](/settings/on_grid_cut_off_volt#gen-on-grid-cut-off-volt). Поріг може перерахуватися після зміни `Battery Cells in Series` або `Battery Discharge Voltage Coefficient`. Його також використовує [Dark Start](/settings/dark_start#guide-dark-start).
+
+Умова відновлення від AC знімається після підйому на **2 В**. За порога 46 В та `Delta Voltage` 3 В це 48 В для завершення захисного заряду та 49 В для повторного дозволу розряду.
+
+LCD · `Discharge → Off-grid Cut-off (V)` · [Зв’язки з іншими налаштуваннями (12)](/settings/gen_working_modes?pair=off-grid-cut-off-volt,delta-voltage#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=12#guide-limits)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

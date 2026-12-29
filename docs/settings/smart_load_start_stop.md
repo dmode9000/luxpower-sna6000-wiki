@@ -67,3 +67,51 @@ _(На РК-дисплеї інвертора ці параметри є під�
 
 - **Для максимальної надійності:** Встановіть `Start SOC` на 95-100%, а `End SOC` на 80-85%. Тоді водонагрівач чи кондиціонер будуть працювати лише на самих "піках" заряду акумулятора, гарантуючи, що батарея завжди залишатиметься майже повною.
 - **Якщо у вас великий акумуляторний масив:** Ви можете розширити вікно, опустивши `End SOC` до 50% або 40%, дозволяючи системі глибше розряджати батарею вдень для нагріву води.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### Smart Load Start SOC {#gen-smart-load-start-soc}
+
+5–100%. Старт дозволений на порозі й вище. Різниця з End щонайменше 5 відсоткових пунктів, незалежно від `Delta SOC`. Далі GEN перевіряє [`Start PV Power`](/settings/smart_load_start_pv_power_kw#gen-start-pv-power) та затримку.
+
+LCD · `Smart load → Smart load start SOC (%)` · [Зв’язки з іншими налаштуваннями (6)](/settings/gen_working_modes?pair=smart-load-start-soc,grid-always-on#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=7#guide-limits)
+
+### Smart Load End SOC {#gen-smart-load-end-soc}
+
+0–95%. На End і нижче звичайний дозвіл знімається. Між Start і End зберігається попередній стан, якщо іншого дозволу не дав [`Grid Always On`](/settings/smart_load_grid_always_on#gen-grid-always-on).
+
+LCD · `Smart load → Smart load end SOC (%)` · [Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=smart-load-end-soc,grid-always-on#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=7#guide-limits)
+
+### Smart Load Start Volt {#gen-smart-load-start-volt}
+
+У режимі `Voltage` для [`Batt Discharge Control`](/settings/batt_discharge_control#gen-batt-discharge-control) старт дозволений від заданої напруги включно. Верхня межа 59 В, Start щонайменше на 2,0 В вище End.
+
+LCD · `Smart load → Smart load start Volt (V)` · [Зв’язки з іншими налаштуваннями (6)](/settings/gen_working_modes?pair=smart-load-start-volt,delta-voltage#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=8#guide-limits)
+
+### Smart Load End Volt {#gen-smart-load-end-volt}
+
+Нижня межа 40 В. При Start 52 В та End 50 В просідання до 50 В під навантаженням знімає звичайний дозвіл. Повернення до 51 В без іншого дозволу ще не запускає новий цикл.
+
+LCD · `Smart load → Smart load end Volt (V)` · [Зв’язки з іншими налаштуваннями (3)](/settings/gen_working_modes?pair=smart-load-end-volt,delta-voltage#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=8#guide-limits)
+
+### Чи ввімкнеться бойлер {#gen-example-smart-load-25}
+
+`Smart Load Start SOC` 80%, End SOC 70%, Start PV Power 2 кВт. Обрано SOC, є звичайна мережа. У перших чотирьох рядках `Grid Always On` вимкнено.
+
+| Ситуація | Що робить GEN | Як це пояснити |
+| --- | --- | --- |
+| SOC зростає до 79%, PV 3 кВт | Ще ні | Раніше вимкнений споживач чекає 80%. |
+| 80%, PV 2 кВт | Обидва пороги виконані | У перевіреній локальній логіці рівності достатньо. Можлива затримка після попереднього вимкнення. |
+| SOC впав до 75%, PV 2 кВт | Може продовжити роботу | Батарейний дозвіл зберігається між порогами. |
+| 70%, PV 3 кВт | Звичайний дозвіл зникає | Досягнуто нижню межу. |
+| Grid Always On увімкнено, 35%, ніч | Може працювати від мережі | За придатної мережі можливий обхід обох звичайних перевірок. |
+
+За напругою логіка подібна. Наприклад, Start 53 В та End 50 В означають запуск від 53 В і зняття дозволу на 50 В або нижче. Генератор не слід прирівнювати до звичайної мережі. В окремих станах EPS перевірка потужності PV пропускається, але поріг батареї зберігається.
+
+**Посібник GEN** · [Умови Smart Load · PDF, с. 39](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=39)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

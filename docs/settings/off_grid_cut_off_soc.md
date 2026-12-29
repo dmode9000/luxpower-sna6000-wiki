@@ -42,3 +42,19 @@ _(На РК-дисплеї інвертора це налаштування зн
 ## Коли змінювати:
 
 Встановлюйте цей параметр під час першого запуску системи. Збільшуйте його (наприклад, до 20-25%), якщо ви надовго залишаєте будинок без нагляду (щоб гарантувати більший запас енергії на компенсацію саморозряду до появи сонця) або якщо хочете максимально подовжити життєвий цикл ваших літієвих комірок, уникаючи їх надмірного розряду.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-off-grid-cut-off-soc"></span>
+
+У формі GEN 0–90%, не вище [`On-Grid Cut-Off SOC`](/settings/on_grid_cut_off_soc#gen-on-grid-cut-off-soc). Рівність допустима. На цьому порозі можливий окремий [запит відновлення від AC](/settings/gen_working_modes#guide-recovery). Він знімається після підйому на **3 відсоткові пункти**. З `Off-Grid Cut-Off SOC` 15% та `Delta SOC` 5 пунктів заряд може припинитися на 18%, а розряд знову дозволятиметься від 20%.
+
+LCD · `Discharge → Off-grid Cut-off (%)` · [Зв’язки з іншими налаштуваннями (10)](/settings/gen_working_modes?pair=off-grid-cut-off-soc,delta-soc#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=11#guide-limits)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

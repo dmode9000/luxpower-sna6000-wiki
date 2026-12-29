@@ -47,3 +47,19 @@ _(На РК-дисплеї інвертора ця функція налашто
 
 - **Встановлюйте `Disable`**, якщо ваша головна мета — **максимальна економія**. У цьому режимі ваш бойлер чи зарядка електромобіля працюватимуть лише за умовами [Smart Load](/settings/smart_load): при сонці (поки SOC вище [`End SOC`](/settings/smart_load_start_stop)) або при майже повній батареї (SOC ≥ [`Start SOC`](/settings/smart_load_start_stop)), а не просто тому, що в мережі є напруга.
 - **Встановлюйте `Enable`**, якщо до порту [Smart Load](/settings/smart_load) підключено прилад для комфорту (наприклад, кондиціонер або той самий бойлер), і ви хочете, щоб він гарантовано працював у звичайному режимі від мережі вночі або в похмуру погоду. А от під час блекаутів цей прилад ставатиме "другорядним": вдень він працюватиме за наявності сонця, поки SOC вище [`End SOC`](/settings/smart_load_start_stop), а вночі під час блекауту — лише поки SOC не нижче [`Start SOC`](/settings/smart_load_start_stop). Для живлення другорядного навантаження від батареї під час нічного блекауту функція [Smart Load](/settings/smart_load) підходить обмежено: саме [`Start SOC`](/settings/smart_load_start_stop) визначає, скільки енергії батареї віддасть на це навантаження.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-grid-always-on"></span>
+
+На GEN цей дозвіл залежить від того, чи інвертор **прийняв мережу**. Коли вона стає непридатною, інвертор знову враховує батарейні пороги. При Start 80%, End 60% і SOC 55% після втрати мережі навантаження вже нижче End. Після повернення напруги дочекайтеся повторного підключення.
+
+LCD · `Smart load → On Grid always on` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=grid-always-on,smart-load-start-soc#gen-pairs)
+
+**Посібник GEN** · [Умови Smart Load · PDF, с. 39](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=39)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

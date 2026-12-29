@@ -35,3 +35,51 @@
 ## Коли змінювати
 
 Під час пусконалагоджувальних робіт, якщо ви фізично додаєте та об'єднуєте кілька інверторів для спільної роботи.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-parallel"></span>
+
+### Set System Type {#gen-set-system-type}
+
+На GEN роль можна змінювати в `Standby` або `Fault`. Для `1 Phase Primary` контролер може повернути фазу EPS до R. Після переходу на `3 Phase Primary` чи `Subordinates` звірте [`Set Composed Phase`](/settings/set_composed_phase#gen-set-composed-phase) на кожному апараті.
+
+LCD · `Advanced → Role` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=set-system-type,normal-standby#gen-pairs)
+
+### Parallel Data Sync {#gen-parallel-data-sync}
+
+Керує надсиланням підтримуваних змін іншим інверторам. Після вимкнення передавання цей інвертор і далі може приймати параметри з групи. Якщо поріг повернувся до попереднього значення, перевірте його на головному пристрої.
+
+[Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=parallel-data-sync,lcd-password#gen-pairs)
+
+### Parallel Fault Clear {#gen-parallel-fault-clear}
+
+Очищає збережений стан помилки групи одноразово. Якщо роль чи фаза задані неправильно або немає зв’язку, повідомлення виникне знову.
+
+[Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=parallel-fault-clear,all-to-default#gen-pairs)
+
+### Detected Grid Phases {#gen-detected-grid-phases}
+
+`Clear` стирає попереднє визначення мережевої фази. На цей момент фаза EPS зберігається. Після повторного розпізнавання мережі вона може змінитися.
+
+[Зв’язки з іншими налаштуваннями (3)](/settings/gen_working_modes?pair=detected-grid-phases,set-system-type#gen-pairs)
+
+### Як розрізнити роль, фазу та спільну батарею {#gen-example-set-system-type-6}
+
+У групі з кількох GEN три різні рішення не можна приймати за одним пунктом меню.
+
+| Запитання | Де дивитися | Що врахувати |
+| --- | --- | --- |
+| Хто координує роботу | Set System Type | Головний пристрій у групі один. Решта мають підлеглі ролі. |
+| Яка фаза на резервному виході | Set Composed Phase | Звірте з фактичною фазою та результатом автоматичного визначення після появи мережі. |
+| Кому належить доступний струм | Share Battery | Для спільного банку струм BMS спільний. Його не можна множити на кількість інверторів. |
+
+Коли значення після збереження повертається, порівняйте його на головному й підлеглому пристроях. Очищення помилки не змінює розподіл ролей та фізичне підключення.
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

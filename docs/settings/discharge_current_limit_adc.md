@@ -1,5 +1,5 @@
 ---
-other_values: [Geta]
+other_values: [Geta, GEN]
 ---
 
 # Discharge Current Limit (Adc / A)
@@ -47,3 +47,19 @@ _(На дисплеї інвертора загальний ліміт стру�
 ## Коли змінювати:
 
 - Налаштовуйте цей параметр під час першого запуску відповідно до дозволеного струму розряду вашої батареї.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-discharge-current-limit"></span>
+
+У формі GEN 0–250 А. Ця межа діє і під час [`Grid Peak-Shaving`](/settings/grid_peak_shaving#gen-grid-peak-shaving), [`Generator Boost`](/settings/gen_generator_boost#gen-generator-boost) та [`Forced Discharge Enable`](/settings/forced_discharge_enable#gen-forced-discharge-enable). За 50 В і 40 А батарея може віддати близько 2 кВт до втрат. Якщо для утримання піку потрібно 3 кВт, імпорт може перевищити заданий рівень.
+
+LCD · `Discharge → Discharge current limit (A)` · [Зв’язки з іншими налаштуваннями (9)](/settings/gen_working_modes?pair=discharge-current-limit,forced-discharge-power#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42) · [Паспорт моделей 7K, 8K та 10K · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

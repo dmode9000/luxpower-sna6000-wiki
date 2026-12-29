@@ -20,6 +20,7 @@ export interface Setting {
   other_values: string[];
   /** Спільне налаштування, перевірене і на цих моделях. */
   checked_on: string[];
+  hasGenSection: boolean;
 }
 
 export interface KnownIssuesData {
@@ -57,6 +58,7 @@ export default createContentLoader(["known-issues/*.md", "settings/*.md"], {
           missing_in: modelList(missing_in, where),
           other_values: modelList(other_values, where),
           checked_on: modelList(checked_on, where),
+          hasGenSection: (page.src ?? "").includes("{#gen-lb-eu}"),
         };
         continue;
       }

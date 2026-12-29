@@ -49,3 +49,21 @@ _(На РК-дисплеї інвертора це налаштування зн
 
 - **Взимку або під час графіків відключень:** піднімайте `On-Grid Cut-Off Volt`, щоб інвертор не розряджав батарею занадто глибоко і ви завжди зустрічали блекаут з достатнім резервом енергії.
 - **Влітку або коли мережа стабільна:** опускайте, щоб максимально використовувати накопичену за день сонячну енергію у вечірній та нічний час, зменшуючи рахунки за електроенергію.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-on-grid-cut-off-volt"></span>
+
+У LuxCloud 40–52 В. Рівність із [`Off-Grid Cut-Off Volt`](/settings/off_grid_cut_off_volt#gen-off-grid-cut-off-volt) допускається. Обидва добові пороги `Start Peak-Shaving Volt` мають бути **вище**. При 48,0 В найменше значення для них 48,1 В. Після зміни звірте також записи [`Weekly Grid Peak-Shaving`](/settings/weekly_schedule#gen-weekly-grid-peak-shaving).
+
+За мережевої межі 49 В окремий пріоритет PV може виникнути на 46 В або нижче та знятися від 47 В. Цей проміжок у 1 В не залежить від `Delta Voltage` і розкладу PV Charge Priority.
+
+LCD · `Discharge → On-grid Cut-off (V)` · [Зв’язки з іншими налаштуваннями (12)](/settings/gen_working_modes?pair=on-grid-cut-off-volt,delta-voltage#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=12#guide-limits)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

@@ -47,3 +47,28 @@ _(На дисплеї інвертора це налаштування знах�
 ## Коли змінювати
 
 Це налаштування виконується **один раз під час першого запуску (пусконалагодження)** системи. У подальшому воно змінюється лише у випадку, якщо ви фізично замінили тип акумуляторного блоку на об'єкті (наприклад, перейшли зі свинцево-кислотних АКБ на літієві з комунікацією).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="guide-battery"></span>
+
+<span id="gen-battery-type"></span>
+
+Після зміни типу GEN може повернути початкові значення струмів і порогів. Перевірте [`Batt Charge Control`](/settings/batt_charge_control#gen-batt-charge-control), [`Batt Discharge Control`](/settings/batt_discharge_control#gen-batt-discharge-control) та цілі розкладів. Значення SOC можуть залишатися видимими, коли інвертор уже порівнює напругу. Для `No Battery` робота без мережі залежить від [`Power Backup`](/settings/power_backup#gen-power-backup), [`PV Grid Off`](/settings/pv_grid_off#gen-pv-grid-off) і поточної генерації.
+
+| Цілі | Що побачите |
+| --- | --- |
+| Stop AC Charge SOC 60%, Stop Charge First SOC 70% | Мережа завершує свій заряд першою. Сонячний пріоритет може діяти до 70%. |
+| Stop AC Charge SOC 90%, System Charge SOC Limit 80% | Якщо застосовується загальна межа SOC, звичайний заряд може зупинитися на 80%. |
+| On-Grid Cut-Off SOC 30%, Off-Grid Cut-Off SOC 15% | До відключення мережі зберігається до 15 пунктів додаткового запасу для EPS. |
+| Струм інвертора 100 А, BMS дозволяє 40 А | Якщо діє цей дозвіл BMS, очікуйте щонайбільше 40 А. Може бути менше через температуру, напругу або доступну потужність. |
+
+LCD · `Advanced → Battery type` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=battery-type,all-to-default#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43) · [Паспортні параметри батареї · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

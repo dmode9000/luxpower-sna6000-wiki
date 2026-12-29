@@ -1,5 +1,5 @@
 ---
-other_values: [Geta]
+other_values: [Geta, GEN]
 ---
 
 # Generator Charge Battery Current (A)
@@ -54,3 +54,19 @@ _(На РК-дисплеї інвертора цей параметр знахо
 
 - **Зменшуйте** його, якщо ваш генератор "захлинається" від навантаження або йде в захист при запуску (це означає, що інвертор намагається забрати занадто багато струму на зарядку розрядженої батареї).
 - **Встановіть на 0 А**, якщо ви хочете, щоб генератор виключно живив будинок під час блекауту, але не витрачав пальне на заряджання батареї.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-batt-charge-current-limit"></span>
+
+У розділі `Generator` на LCD назва `Charge current limit`. Межі LuxCloud 0–250 А на стороні батареї. У звичайному режимі генератора для розрахунку беруть напругу батареї та цей струм, а не `AC Charge Power`. У паралельній системі команду можуть ділити між інверторами. Звірте також [`Charge Current Limit`](/settings/charge_current_limit_adc#gen-charge-current-limit) і доступну [`Gen Rated Power`](/settings/gen_max_input_power_w#gen-gen-rated-power).
+
+LCD · `Generator → Charge current limit (A)` · [Зв’язки з іншими налаштуваннями (6)](/settings/gen_working_modes?pair=batt-charge-current-limit,charge-current-limit#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42) · [Навантаження генератора та керування запуском · PDF, с. 26](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=26) · [Паспорт моделей 7K, 8K та 10K · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

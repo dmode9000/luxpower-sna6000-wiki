@@ -1,3 +1,6 @@
+---
+other_values: [GEN]
+---
 # Start AC Charge SOC(%)
 
 ![alt text](start_ac_charge_soc_01.png)
@@ -30,3 +33,21 @@
 ## Налаштування з дисплею
 
 На РК-дисплеї інверторів серії SNA це налаштування доступне в меню під індексом **16**. Під час конфігурації AC Charge, обравши опцію `SOC`, ви зможете задати початковий поріг (`Start Soc`). Проте, найзручніше контролювати цей параметр веб-моніторинг LuxCloud у розділі Charge Setting.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-start-ac-charge-soc"></span>
+
+У GEN 0–90%, строго нижче [`Stop AC Charge SOC`](/settings/stop_ac_charge_soc#gen-stop-ac-charge-soc). Для нового запиту потрібно **менше** за Start. При 40% запуск можливий на 39%, на 40% ще ні. За старту 0% ця умова недосяжна. Значення нижче 5% перечитайте після перезапуску.
+
+Зміна спільного старту не виправляє старі тижневі цілі автоматично. Якщо умови старту й зупинки наклалися, першою перевіряється умова старту.
+
+LCD · `Charge → Start AC charge SOC (%)` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=start-ac-charge-soc,ac-charge-based-on#gen-pairs) · [Перевірити пару порогів](/settings/delta_soc_voltage?check=0#guide-limits)
+
+**Посібник GEN** · [Basic та Charge · PDF, с. 41](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=41)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

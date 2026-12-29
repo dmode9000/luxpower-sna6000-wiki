@@ -20,3 +20,19 @@
 3.  **Проста зупинка системи:** Якщо користувачеві з якихось причин потрібно, щоб інвертор тимчасово припинив свою роботу перевівши живлення виходу у байпас, він може перевести його в режим Standby.
 
 > Після того, як ви перевели інвертор у Standby і завершили потрібні налаштування, не забудьте перемкнути назад у режим **Normal**. Інакше інвертор продовжуватиме "відпочивати" і не використовуватиме сонце чи батарею.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-normal-standby"></span>
+
+На GEN зміну [`Set System Type`](/settings/set_system_type#gen-set-system-type) приймають у `Standby` або `Fault`. Нульова генерація і команда [`Go to off-grid`](/settings/power_backup#gen-go-to-off-grid) цієї умови не виконують. Після повернення в `Normal` діє поточне вікно [`Weekly Schedule`](/settings/weekly_schedule#gen-weekly-schedule). Пропущені години заряджання не надолужуються.
+
+LCD · `Basic → Standby` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=normal-standby,go-to-off-grid#gen-pairs)
+
+**Посібник GEN** · [Basic та Charge · PDF, с. 41](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=41)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

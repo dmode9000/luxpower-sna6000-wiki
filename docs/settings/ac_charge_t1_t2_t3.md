@@ -37,3 +37,45 @@ _(На дисплеї інвертора ці налаштування знах�
 ## Коли змінювати
 
 - Налаштовуйте ці проміжки щоразу, коли ви активуєте `AC Charge` з логікою залежною від часу. Без вказаного дозволеного часу (якщо залишити 00:00 - 00:00) інвертор не почне заряджати батарею від мережі, навіть якщо рівень заряду впаде нижче порогу [`Start AC Charge SOC(%)`](start_ac_charge_soc.md).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+### AC Charge T1 {#gen-ac-charge-t1}
+
+У добовому графіку всі три вікна використовують спільні [`AC Charge Power`](/settings/ac_charge_enable#gen-ac-charge-power) і Stop SOC або Stop Volt. Окремі потужність і ціль для кожного інтервалу задає [`Weekly AC Charge`](/settings/weekly_schedule#gen-weekly-ac-charge). Початкова хвилина входить у вікно, кінцева — ні.
+
+LCD · `Charge → AC charge → Time 1` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=ac-charge-t1,ac-charge-enable#gen-pairs)
+
+### AC Charge T2 {#gen-ac-charge-t2}
+
+Якщо T2 перекриває T1, потужності двох вікон не додаються. Для інтервалу через північ у тижневому графіку перевірте також запис наступного дня.
+
+LCD · `Charge → AC charge → Time 2` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=ac-charge-t2,ac-charge-enable#gen-pairs)
+
+### AC Charge T3 {#gen-ac-charge-t3}
+
+Після кінця T3 дозвіл може зберігатися через [`Half-hour Schedule`](/settings/weekly_schedule#gen-half-hour-schedule). Якщо графіки закриті, звірте [`AC Charge Based On`](/settings/ac_charge_based_on#gen-ac-charge-based-on) та окремий запит [`Grid Peak-Shaving`](/settings/grid_peak_shaving#gen-grid-peak-shaving).
+
+LCD · `Charge → AC charge → Time 3` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=ac-charge-t3,ac-charge-enable#gen-pairs)
+
+### Чому одна хвилина змінює результат {#gen-example-time-1}
+
+Для окремого щоденного вікна [`AC Charge`](/settings/ac_charge_enable#guide-ac-charge), [`Charge First (PV)`](/settings/charge_first_pv#gen-charge-first-pv), [`Forced Discharge`](/settings/forced_discharge_enable#guide-forced) або [`Grid Peak-Shaving`](/settings/grid_peak_shaving#gen-grid-peak-shaving). Інші інтервали не діють. Перевіряємо тільки час.
+
+| Початок і кінець | Результат | Чому |
+| --- | --- | --- |
+| 00:00–07:00 | Остання хвилина 06:59 | О 07:00 вікно вже закрите. |
+| 23:00–07:00 | Працює через північ | За тижневим графіком один такий запис не зберігається. |
+| 00:00–23:59 | О 23:59 ще відкрите | Це спеціальна пара для цілої доби. |
+| 01:00–23:59 | О 23:59 вже закрите | Зміна початку скасовує виняток повної доби. |
+| 00:00–00:00 | Завжди закрите | Так само поводяться інші рівні межі. |
+
+За `Weekly Schedule` замість щоденних годин перевірте день тижня. Півгодинний запис може додати дозвіл для AC, PV або розряду. Для Peak такої дії немає.
+
+**Посібник GEN** · [Приклад екрана · PDF, с. 41](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=41)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

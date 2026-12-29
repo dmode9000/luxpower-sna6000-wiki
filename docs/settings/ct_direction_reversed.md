@@ -40,3 +40,19 @@ missing_in: [Geta]
 **Коли змінювати:**
 
 Використовуйте це налаштування виключно під час пусконалагоджувальних робіт. Перевірте графики "Power Flow" (перетікання енергії) на головному екрані моніторингу або РК-дисплеї. Якщо ви бачите, що ввечері, коли сонця немає і будинок бере енергію з мережі, інвертор відображає це як "Export" (віддача в мережу) замість "Import/From Grid" (споживання з мережі) — увімкніть `CT Direction Reversed`. Це виправить логіку без необхідності знеструмлювати об'єкт і фізично перевертати кільце CT у тісному щитку.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-ct-direction-reversed"></span>
+
+Зміна стосується мережевого CT1. Якщо неправильний знак має лише CT2, перевірте [`Reuse of PV CT`](/settings/ct_meter_setting#gen-reuse-of-pv-ct) та напрям установлення другого датчика. Для зовнішнього WattNode напрямки каналів задаються окремо.
+
+LCD · `Advanced → CT direction reversed` · [Зв’язки з іншими налаштуваннями (5)](/settings/gen_working_modes?pair=ct-direction-reversed,fast-zero-export#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43) · [Положення та коефіцієнт CT · PDF, с. 24](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=24)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

@@ -42,3 +42,21 @@ _(На РК-дисплеї інвертора цей вибір здійснює
 ## Коли змінювати:
 
 Це налаштування виконується **одноразово** під час пусконалагодження системи (коли ви вперше підключаєте літієву батарею). Змінювати його в майбутньому потрібно лише в тому випадку, якщо ви замінюєте акумулятор на інший бренд із відмінним протоколом. Якщо ж ви використовуєте "самозбірку" без кабелю комунікації, цей параметр вам не потрібен (в основному меню [`Battery Type`](/settings/battery_type) треба обрати `Lead-acid`).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-lithium-brand"></span>
+
+Вибір `32` на цьому GEN не зберігається як окремий протокол. При повторному читанні може з’явитися базове значення `0`. Перевірте, чи надходять від BMS дозволи на заряд і розряд, обмеження струмів та цільова напруга. У групі [`Share Battery`](/settings/share_battery#gen-share-battery) з’ясуйте, який інвертор обмінюється даними з BMS.
+
+У профілях `Lithium no comms` для 15S і 16S цілі залежать від місцевих параметрів батареї. Перевірте [кількість послідовних комірок](/settings/battery_parameters#gen-battery-cells-in-series) й обидва способи керування.
+
+LCD · `Advanced → Lithium brand` · [Зв’язки з іншими налаштуваннями (3)](/settings/gen_working_modes?pair=lithium-brand,batt-charge-control#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43) · [Паспортні параметри батареї · PDF, с. 2](https://luxpowertek.com/wp-content/uploads/2025/08/GEN-LB-EU-7-10K-Datasheet-1.pdf#page=2)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

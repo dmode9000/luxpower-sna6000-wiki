@@ -42,3 +42,19 @@ _(На РК-дисплеї інвертора налаштування ємно�
 ## Коли змінювати:
 
 Цей параметр необхідно налаштувати під час початкового пусконалагодження системи під час конфігурації меню типу батареї "Lead-acid". Також значення слід обов'язково оновити, якщо клієнт згодом вирішить розширити свій масив АКБ, додавши нові гілки акумуляторів паралельно.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-lead-acid-capacity"></span>
+
+У LuxCloud 50–1500 А·год. Контролер розпізнає 50–5000 А·год із кроком 1 А·год. Для розрахунку [`Float Charge Current Threshold`](/settings/float_voltage#gen-float-charge-current-threshold) нижче 1600 А·год GEN бере табличну ємність із кроком 50 А·год. Від 1600 включно використовує задане число. Тому зміна на 1 А·год може не вплинути на перехід у Float.
+
+LCD · `Advanced → Lead capacity (Ah)` · [Зв’язки з іншими налаштуваннями (4)](/settings/gen_working_modes?pair=lead-acid-capacity,float-charge-current-threshold#gen-pairs)
+
+**Посібник GEN** · [Розширені налаштування · PDF, с. 43](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=43)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

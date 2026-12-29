@@ -39,3 +39,19 @@ missing_in: [Geta]
 ## Коли змінювати:
 
 Встановлюйте це значення щоразу, коли активуєте примусовий розряд ([`Forced Discharge Enable`](/settings/forced_discharge_enable)) для систем з акумуляторами без BMS-комунікації. Коригуйте напругу відповідно до сезону та ваших потреб: піднімайте її значення під час нестабільного електропостачання, щоб зберігати більше енергії в АКБ для себе, і зменшуйте, коли хочете максимізувати віддачу в мережу.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-stop-discharge-volt"></span>
+
+Діапазон 40,0–56,0 В. При Stop 48 В і `Delta Voltage` 2 В звичайний повторний дозвіл з’явиться від 50 В. Вища загальна межа батареї може обмежити розряд раніше. Для [`Weekly Forced Discharge`](/settings/weekly_schedule#gen-weekly-forced-discharge) перевірте напругу саме активного інтервалу.
+
+LCD · `Discharge → Stop discharge Volt (V)` · [Зв’язки з іншими налаштуваннями (8)](/settings/gen_working_modes?pair=stop-discharge-volt,delta-voltage#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

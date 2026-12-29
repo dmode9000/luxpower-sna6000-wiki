@@ -1,3 +1,6 @@
+---
+other_values: [GEN]
+---
 # Stop Charge First SOC (%)
 
 ![alt text](stop_charge_first_soc_01.png)
@@ -35,3 +38,19 @@
 ## Коли змінювати:
 
 Налаштовуйте цей параметр, коли хочете щоб за наявності мережі та сонця, після того як батарея зарядиться від сонця до потрібного вам рівня, змінити приорітет з батареї на споживачів та експорт.
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-stop-charge-first-soc"></span>
+
+На GEN це ціль **пріоритету сонячного заряду**. Діапазон 0–100%. При цілі 70% пріоритет завершується на 70%. У чинному добовому вікні за 69% запит уже може повернутися, не чекаючи зниження на `Delta SOC`. Звичайний надлишок PV може заряджати батарею і вище 70%.
+
+LCD · `Charge → Stop charge first SOC (%)` · [Зв’язки з іншими налаштуваннями (7)](/settings/gen_working_modes?pair=stop-charge-first-soc,delta-soc#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42) · [Пріоритет заряду від PV · PDF, с. 37](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=37)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>

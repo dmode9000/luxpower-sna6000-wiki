@@ -48,3 +48,19 @@ _(На РК-дисплеї інвертора це налаштування ма
 ## Коли змінювати
 
 Цей параметр налаштовується **одноразово** під час пусконалагоджувальних робіт, одразу після вибору типу акумулятора. У подальшому його потрібно змінювати лише у випадку фізичної заміни акумуляторного блоку (наприклад, якщо ви переходите зі старих свинцевих акумуляторів на сучасну літієву систему зі зв'язком).
+
+<GenNotes>
+
+## Особливості GEN-LB-EU 7–10K {#gen-lb-eu}
+
+<span id="gen-batt-discharge-control"></span>
+
+На GEN цей вибір визначає також пару порогів для [`Smart Load`](/settings/smart_load#gen-smart-load) й [`AC Couple`](/settings/ac_couple#gen-ac-couple). У першому випадку високий рівень дозволяє навантаження, у другому низький рівень дозволяє джерело. Заряд має власний [`Batt Charge Control`](/settings/batt_charge_control#gen-batt-charge-control). Після спільного збереження перечитайте обидва поля, бо контролер може узгодити їх.
+
+LCD · `Discharge → Operating Mode` · [Зв’язки з іншими налаштуваннями (15)](/settings/gen_working_modes?pair=batt-discharge-control,batt-charge-control#gen-pairs)
+
+**Посібник GEN** · [Заряд, розряд і генератор · PDF, с. 42](https://luxpowertek.com/wp-content/uploads/2025/12/GEN-LB-EU-7-10K-User-Manual-2025.12.22.pdf#page=42)
+
+[Покажчик GEN](/settings/gen_lb_eu#gen-index)
+
+</GenNotes>
